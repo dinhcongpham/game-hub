@@ -1,5 +1,6 @@
 import { Grid, GridItem, useBreakpointValue } from "@chakra-ui/react";
 import NavBar from "./components/NavBar";
+import GameGrid from "./components/GameGrid";
 
 const App = () => {
   const showSidebar = useBreakpointValue({ base: false, lg: true });
@@ -14,13 +15,9 @@ const App = () => {
       <GridItem area="nav">
         <NavBar />
       </GridItem>
-      {showSidebar && (
-        <GridItem area="aside" bg="green.500">
-          Sidebar
-        </GridItem>
-      )}
-      <GridItem area="main" bg="gray.200">
-        Main Content
+      {showSidebar && <GridItem area="aside">Sidebar</GridItem>}
+      <GridItem area="main">
+        <GameGrid />
       </GridItem>
     </Grid>
   );
