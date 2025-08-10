@@ -1,22 +1,29 @@
-import { Grid, GridItem, useBreakpointValue } from "@chakra-ui/react";
+import { Grid, GridItem, Show } from "@chakra-ui/react";
 import NavBar from "./components/NavBar";
 import GameGrid from "./components/GameGrid";
+import GenreList from "./components/GenreList";
 
 const App = () => {
-  const showSidebar = useBreakpointValue({ base: false, lg: true });
-
   return (
     <Grid
       templateAreas={{
-        base: `"nav" "main"`,
-        lg: `"nav nav" "aside main"`,
+        base: `"nav" "game"`,
+        lg: `"nav nav" "genre game"`,
+      }}
+      templateColumns={{
+        base: "1fr",
+        lg: "200px 1fr",
       }}
     >
       <GridItem area="nav">
         <NavBar />
       </GridItem>
-      {showSidebar && <GridItem area="aside">Sidebar</GridItem>}
-      <GridItem area="main">
+      <Show above="lg">
+        <GridItem area="genre" paddingX={5}>
+          <GenreList />
+        </GridItem>
+      </Show>
+      <GridItem area="game">
         <GameGrid />
       </GridItem>
     </Grid>
